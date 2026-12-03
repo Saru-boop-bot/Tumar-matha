@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>বিশেষ গিফট</title>
+  <style>
+    body { background: #fff3c4; text-align: center; font-family: sans-serif; padding: 80px 20px; }
+    h1 { color: #c2185b; }
+    #bar { width: 80%; max-width: 400px; height: 24px; background: #ddd; border-radius: 12px; margin: 30px auto; overflow: hidden; }
+    #fill { width: 0%; height: 100%; background: #2e7d32; }
+    button { font-size: 20px; padding: 12px 30px; border: none; border-radius: 30px; background: #e91e63; color: white; display: none; }
+    #end { display: none; font-size: 28px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <h1 id="title">🎁 তোমার বিশেষ গিফট লোড হচ্ছে...</h1>
+  <div id="bar"><div id="fill"></div></div>
+  <p id="pct">0%</p>
+  <button id="btn" onclick="reveal()">গিফট খোলো 🎉</button>
+  <div id="end">ধরা খেলে! 😜🤣<br>গিফট-টিফট কিছু নেই!</div>
+
+  <script>
+    var p = 0;
+    var t = setInterval(function () {
+      p++;
+      document.getElementById('fill').style.width = p + '%';
+      document.getElementById('pct').innerText = p + '%';
+      if (p >= 99) {
+        clearInterval(t);
+        document.getElementById('title').innerText = '🎁 প্রায় হয়ে গেছে...';
+        document.getElementById('btn').style.display = 'inline-block';
+      }
+    }, 60);
+
+    function reveal() {
+      document.getElementById('bar').style.display = 'none';
+      document.getElementById('pct').style.display = 'none';
+      document.getElementById('btn').style.display = 'none';
+      document.getElementById('title').innerText = '🎉';
+      document.getElementById('end').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
